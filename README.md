@@ -1,4 +1,4 @@
-# Calculadora de Idade
+# ChronoVida — Calculadora de Idade
 
 Aplicação desktop desenvolvida em Python para calcular a idade de uma
 pessoa a partir da data de nascimento e de uma data inicial informada
@@ -13,6 +13,22 @@ ano de nascimento foi bissexto.
 -   **Getúlio Portela Leal**
 -   **José Adriano Moreira**
 
+## Projeto original (crédito)
+
+Este projeto foi desenvolvido a partir do vídeo **Calculadora de Idade**
+da playlist *Python na Prática | Projetos Python*, do canal **Usando
+Python** no YouTube:
+
+[Assistir ao vídeo original](https://www.youtube.com/watch?v=drU2CaIfU_A&list=PLGFzROSPU9oUjJD_Wq75dx-1ia_zIbCHH&index=2&t=4885s)
+
+A dupla personalizou o aplicativo com nome, paleta de cores e layout
+próprios (ChronoVida) e substituiu o calendário suspenso por uma janela
+de calendário, mantendo a lógica de cálculo do projeto base.
+
+## Print da tela
+
+![Tela do ChronoVida](print_chronovida.png)
+
 ## Objetivo do projeto
 
 Desenvolver uma ferramenta simples e intuitiva para realizar o cálculo
@@ -22,8 +38,8 @@ tratamento de erros e manipulação de datas.
 
 ## Funcionalidades
 
--   Seleção da data inicial por meio de um calendário.
--   Seleção da data de nascimento por meio de um calendário.
+-   Seleção da data inicial digitando ou pelo botão **Calendário**.
+-   Seleção da data de nascimento digitando ou pelo botão **Calendário**.
 -   Cálculo da idade em anos, meses e dias.
 -   Identificação do dia da semana correspondente ao nascimento.
 -   Verificação se o ano de nascimento é bissexto.
@@ -37,7 +53,7 @@ O projeto foi desenvolvido utilizando:
 
 -   **Python 3** --- linguagem de programação.
 -   **Tkinter** --- criação da interface gráfica.
--   **tkcalendar** --- seleção de datas por calendário.
+-   **tkcalendar** --- janela de calendário para escolher a data.
 -   **python-dateutil** --- cálculo da diferença entre datas com
     `relativedelta`.
 
@@ -51,7 +67,7 @@ O projeto foi desenvolvido utilizando:
 No terminal, execute:
 
 ``` bash
-pip install tkcalendar python-dateutil
+pip install -r requirements.txt
 ```
 
 O módulo `tkinter` normalmente já acompanha a instalação padrão do
@@ -67,35 +83,38 @@ separadamente pelo gerenciador de pacotes do sistema.
 4.  Execute o arquivo:
 
 ``` bash
-python CALCULADORA_IDADE.py
+python CHRONOVIDA.py
 ```
 
-A janela da Calculadora de Idade será aberta. Selecione a data inicial e
-a data de nascimento e clique em **Calcular**.
+A janela do ChronoVida será aberta. Informe a data inicial e a data de
+nascimento (digitando ou pelo botão **Calendário**) e clique em
+**CALCULAR IDADE**.
 
 ## Organização do código
 
 O código está organizado em partes:
 
--   **Definição das cores:** configura a identidade visual da aplicação.
+-   **Definição das cores:** paleta própria da dupla.
 -   **Lista dos dias da semana:** permite apresentar o dia
     correspondente à data de nascimento em português.
 -   **Função `eh_bissexto(ano)`:** verifica se determinado ano é
     bissexto.
 -   **Criação da janela e dos frames:** configura a janela principal e
-    divide a interface em áreas.
+    divide a interface em cabeçalho e corpo.
 -   **Função `parse_data(texto_data)`:** interpreta a data no formato
     dia/mês/ano.
+-   **Função `abrir_calendario(campo)`:** abre a janela do calendário e
+    devolve a data escolhida para o campo.
 -   **Função `calcular()`:** valida as datas, calcula a diferença com
     `relativedelta` e atualiza os resultados exibidos.
--   **Componentes da interface:** campos de data, rótulos de resultado e
-    botão de cálculo.
+-   **Componentes da interface:** campos de data, botões de calendário,
+    cards de resultado e botão de cálculo.
 
 ## Interface
 
 A aplicação possui uma interface gráfica com cabeçalho, campos para
-seleção das datas, área de apresentação da idade calculada e informações
-complementares sobre o nascimento.
+as datas, botão de cálculo, três cards coloridos com anos, meses e dias,
+e informações complementares sobre o nascimento.
 
 ## Considerações finais
 
@@ -106,5 +125,5 @@ funções, a validação de dados e o tratamento de situações de erro.
 
 ------------------------------------------------------------------------
 
-**Projeto:** Calculadora de Idade\
+**Projeto:** ChronoVida — Calculadora de Idade\
 **Integrantes:** Getúlio Portela Leal e José Adriano Moreira
