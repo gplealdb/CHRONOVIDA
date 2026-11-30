@@ -214,3 +214,101 @@ def calcular():
     l_bissexto["text"] = texto_bissexto
 
 
+# ==========================================
+# CAMPOS DE SELEÇÃO DE DATA
+# (layout novo: texto em cima, campo embaixo)
+# ==========================================
+
+# Data inicial (a data de referência, normalmente hoje)
+l_data_inicial = Label(
+    frame_baixo,
+    text="DATA INICIAL",
+    relief="flat",
+    anchor="w",
+    font=("Verdana", 9, "bold"),
+    bg=cor_corpo,
+    fg=cor_topo
+)
+l_data_inicial.place(x=40, y=20)
+
+cal_inicial = Entry(
+    frame_baixo,
+    width=20,
+    font=("Verdana", 11),
+    justify="center",
+    relief="solid",
+    borderwidth=1
+)
+cal_inicial.insert(0, datetime.now().strftime("%d/%m/%Y"))   # começa com a data de hoje
+cal_inicial.place(x=40, y=45)
+
+# Botão que abre o calendário para este campo
+b_cal_inicial = Button(
+    frame_baixo,
+    text="Calendário",
+    command=lambda: abrir_calendario(cal_inicial),
+    relief="flat",
+    cursor="hand2",
+    font=("Verdana", 8, "bold"),
+    bg=cor_roxo,
+    fg=cor_branco
+)
+b_cal_inicial.place(x=270, y=44)
+
+# Data de nascimento
+l_data_nascimento = Label(
+    frame_baixo,
+    text="DATA DE NASCIMENTO",
+    relief="flat",
+    anchor="w",
+    font=("Verdana", 9, "bold"),
+    bg=cor_corpo,
+    fg=cor_topo
+)
+l_data_nascimento.place(x=40, y=90)
+
+cal_nascimento = Entry(
+    frame_baixo,
+    width=20,
+    font=("Verdana", 11),
+    justify="center",
+    relief="solid",
+    borderwidth=1
+)
+cal_nascimento.insert(0, datetime.now().strftime("%d/%m/%Y"))   # começa com a data de hoje
+cal_nascimento.place(x=40, y=115)
+
+# Botão que abre o calendário para este campo
+b_cal_nascimento = Button(
+    frame_baixo,
+    text="Calendário",
+    command=lambda: abrir_calendario(cal_nascimento),
+    relief="flat",
+    cursor="hand2",
+    font=("Verdana", 8, "bold"),
+    bg=cor_roxo,
+    fg=cor_branco
+)
+b_cal_nascimento.place(x=270, y=114)
+
+
+# ==========================================
+# BOTÃO CALCULAR
+# (agora fica ANTES dos resultados, layout novo)
+# ==========================================
+
+# command=calcular -> o clique chama a função calcular()
+b_calcular = Button(
+    frame_baixo,
+    command=calcular,
+    text="CALCULAR IDADE",
+    width=26,
+    height=2,
+    relief="flat",
+    overrelief="ridge",
+    cursor="hand2",
+    font=("Verdana", 11, "bold"),
+    bg=cor_topo,
+    fg=cor_amarelo
+)
+b_calcular.place(relx=0.5, y=190, anchor="center")
