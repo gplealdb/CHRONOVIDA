@@ -312,3 +312,130 @@ b_calcular = Button(
     fg=cor_amarelo
 )
 b_calcular.place(relx=0.5, y=190, anchor="center")
+
+
+# ==========================================
+# RESULTADOS: ANOS, MESES E DIAS
+# (3 cards coloridos lado a lado)
+# ==========================================
+
+# ---- Card dos ANOS ----
+card_anos = Frame(frame_baixo, width=100, height=110, bg=cor_roxo)
+card_anos.place(x=20, y=240)
+
+l_app_anos = Label(
+    card_anos,
+    text="--",
+    anchor="center",
+    font=("Verdana", 28, "bold"),
+    bg=cor_roxo,
+    fg=cor_branco
+)
+l_app_anos.place(relx=0.5, y=40, anchor="center")
+
+l_app_anos_nome = Label(
+    card_anos,
+    text="ANOS",
+    anchor="center",
+    font=("Verdana", 10, "bold"),
+    bg=cor_roxo,
+    fg=cor_amarelo
+)
+l_app_anos_nome.place(relx=0.5, y=85, anchor="center")
+
+# ---- Card dos MESES ----
+card_meses = Frame(frame_baixo, width=100, height=110, bg=cor_rosa)
+card_meses.place(x=140, y=240)
+
+l_app_meses = Label(
+    card_meses,
+    text="--",
+    anchor="center",
+    font=("Verdana", 28, "bold"),
+    bg=cor_rosa,
+    fg=cor_branco
+)
+l_app_meses.place(relx=0.5, y=40, anchor="center")
+
+l_app_meses_nome = Label(
+    card_meses,
+    text="MESES",
+    anchor="center",
+    font=("Verdana", 10, "bold"),
+    bg=cor_rosa,
+    fg=cor_branco
+)
+l_app_meses_nome.place(relx=0.5, y=85, anchor="center")
+
+# ---- Card dos DIAS ----
+card_dias = Frame(frame_baixo, width=100, height=110, bg=cor_turquesa)
+card_dias.place(x=260, y=240)
+
+l_app_dias = Label(
+    card_dias,
+    text="--",
+    anchor="center",
+    font=("Verdana", 28, "bold"),
+    bg=cor_turquesa,
+    fg=cor_branco
+)
+l_app_dias.place(relx=0.5, y=40, anchor="center")
+
+l_app_dias_nome = Label(
+    card_dias,
+    text="DIAS",
+    anchor="center",
+    font=("Verdana", 10, "bold"),
+    bg=cor_turquesa,
+    fg=cor_topo
+)
+l_app_dias_nome.place(relx=0.5, y=85, anchor="center")
+
+
+# ==========================================
+# DIA DA SEMANA E ANO BISSEXTO
+# ==========================================
+
+# Mostra em qual dia da semana a pessoa nasceu
+l_dia_nascimento = Label(
+    frame_baixo,
+    text="",
+    relief="flat",
+    anchor="center",
+    font=("Verdana", 11, "bold"),
+    bg=cor_corpo,
+    fg=cor_roxo
+)
+l_dia_nascimento.place(relx=0.5, y=385, anchor="center")
+
+# Mostra se o ano de nascimento foi bissexto
+l_bissexto = Label(
+    frame_baixo,
+    text="",
+    relief="flat",
+    anchor="center",
+    font=("Verdana", 10),
+    bg=cor_corpo,
+    fg=cor_topo
+)
+l_bissexto.place(relx=0.5, y=415, anchor="center")
+
+# Rodapé com os créditos da dupla
+l_creditos = Label(
+    frame_baixo,
+    text="Feito por: Getúlio Portela Leal e José Adriano Moreira",
+    anchor="center",
+    font=("Verdana", 8),
+    bg=cor_corpo,
+    fg=cor_roxo
+)
+l_creditos.place(relx=0.5, y=450, anchor="center")
+
+
+# ==========================================
+# INICIALIZAÇÃO DA INTERFACE
+# ==========================================
+
+# mainloop() mantém a janela aberta, esperando os cliques do usuário
+janela.mainloop()
+
