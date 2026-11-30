@@ -106,3 +106,111 @@ l_subtitulo = Label(
     fg=cor_branco
 )
 l_subtitulo.place(relx=0.5, y=105, anchor="center")
+
+
+# ==========================================
+# FUNÇÃO PARA CALCULAR A IDADE
+# ==========================================
+
+# Converte o texto "DD/MM/AAAA" em um objeto datetime.
+# Se o formato estiver errado, gera um ValueError
+def parse_data(texto_data):
+    partes = texto_data.strip().split("/")
+    if len(partes) != 3:
+        raise ValueError("Formato inválido")
+    dia, mes, ano = (int(p) for p in partes)
+    return datetime(ano, mes, dia)
+
+
+# Abre uma janelinha com um calendário para escolher a data.
+# "campo" é a caixa de texto que vai receber a data escolhida.
+# (Trocamos o DateEntry por esta janela porque o calendário suspenso dele
+# fechava sozinho depois da primeira escolha)
+def abrir_calendario(campo):
+    topo = Toplevel(janela)                 # janela extra, por cima da principal
+    topo.title("Escolha a data")
+    topo.resizable(False, False)
+    topo.configure(bg=cor_corpo)
+
+    # Começa no mês da data que já está no campo (ou em hoje, se estiver inválida)
+    try:
+        data_atual = parse_data(campo.get())
+    except ValueError:
+        data_atual = datetime.now()
+
+    calendario = Calendar(
+        topo,
+        selectmode="day",
+        date_pattern="dd/mm/yyyy",
+        year=data_atual.year,
+        month=data_atual.month,
+        day=data_atual.day,
+        background=cor_roxo,
+        foreground=cor_branco
+    )
+    calendario.pack(padx=15, pady=15)
+
+    # Ao clicar em SELECIONAR: copia a data para o campo e fecha a janelinha
+    def confirmar():
+        campo.delete(0, END)
+        campo.insert(0, calendario.get_date())
+        topo.destroy()
+
+    Button(
+        topo,
+        text="SELECIONAR",
+        command=confirmar,
+        relief="flat",
+        cursor="hand2",
+        font=("Verdana", 10, "bold"),
+        bg=cor_topo,
+        fg=cor_amarelo
+    ).pack(pady=(0, 15))
+
+    topo.transient(janela)                  # fica sempre na frente da principal
+    topo.grab_set()                         # só permite clicar nela até fechar
+
+
+# Função ligada ao botão "Calcular": é executada quando o usuário clica
+def calcular():
+    # 1) Lê as duas datas dos campos e tenta converter
+    try:
+        data_inicial = parse_data(cal_inicial.get())
+        data_nascimento = parse_data(cal_nascimento.get())
+    except ValueError:
+        messagebox.showerror(
+            "Data inválida",
+            "Informe datas válidas no formato DD/MM/AAAA."
+        )
+        return
+
+    # 2) Validação: nascimento não pode ser depois da data inicial
+    if data_nascimento > data_inicial:
+        messagebox.showerror(
+            "Erro",
+            "A data de nascimento não pode ser posterior à data inicial!"
+        )
+        return
+
+    # 3) Calcula a diferença em anos, meses e dias
+    diferenca = relativedelta(data_inicial, data_nascimento)
+
+    # 4) Descobre o dia da semana em que a pessoa nasceu
+    dia_semana = DIAS_SEMANA[data_nascimento.weekday()]
+    artigo = "um" if dia_semana in ("sábado", "domingo") else "uma"
+
+    # 5) Verifica se o ano de nascimento foi bissexto
+    ano_nasc = data_nascimento.year
+    if eh_bissexto(ano_nasc):
+        texto_bissexto = f"{ano_nasc} é um ano bissexto"
+    else:
+        texto_bissexto = f"{ano_nasc} não é um ano bissexto"
+
+    # 6) Mostra os resultados nos labels da tela
+    l_app_anos["text"] = diferenca.years
+    l_app_meses["text"] = diferenca.months
+    l_app_dias["text"] = diferenca.days
+    l_dia_nascimento["text"] = f"Nasceu em {artigo} {dia_semana}"
+    l_bissexto["text"] = texto_bissexto
+
+
